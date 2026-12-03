@@ -82,7 +82,9 @@
 @include('layouts.footer')
 @section('scripts')
 
+<script src="{{ asset('js/spideli-delete-account.js') }}"></script>
 <script>
+    var deleteTexts = {!! json_encode(['lang' => app()->getLocale(), 'signIn' => trans('lang.del_panel_sign_in'), 'tryAgain' => trans('lang.del_panel_try_again'), 'unknown' => trans('lang.del_panel_unknown')]) !!};   // F30
 
 
     var database = firebase.firestore();
@@ -360,18 +362,7 @@
         if ($('#workerTable1 .is_open:checked').length) {
             if (confirm("{{trans('lang.selected_delete_alert')}}")) {
                 jQuery("#data-table_processing").show();
-                $('#workerTable1 .is_open:checked').each(async function () {
-                    
-                    var dataId = $(this).attr('dataId');
-                    await deleteImage('providers_workers',dataId, 'profilePictureURL');
-        
-                    await database.collection('providers_workers').doc(dataId).delete().then(function (result) {
-                        var deleteUser = deleteUserData(dataId);
-                        setTimeout(function () {
-                            window.location.reload();
-                        }, 7000);
-                    });
-                });
+                spideliDeleteAccounts($('#workerTable1 .is_open:checked').map(function () { return $(this).attr('dataId'); }).get(), 'providers_workers', 'profilePictureURL', deleteTexts);
             }
         } else {
             alert("{{trans('lang.select_delete_alert')}}");
@@ -380,13 +371,7 @@
     $(document).on("click", "a[name='user-delete']", async function (e) {
 
         var id = this.id;
-        await deleteImage('providers_workers',id, 'profilePictureURL');
-        await database.collection('providers_workers').doc(id).delete().then(function (result) {
-            var deleteUser = deleteUserData(id);
-            setTimeout(function () {
-                window.location.reload();
-            }, 7000);
-        });
+        await spideliDeleteAccounts([id], 'providers_workers', 'profilePictureURL', deleteTexts);
     });
 
     $(document).on("click", "input[name='isActive']", function (e) {
@@ -403,43 +388,7 @@
         } 
     });
 
-    async function deleteUserData(userId) {
-
-        var dataObject = {
-            "data": {
-                "uid": userId
-            }
-        };
-        var projectId = '<?php echo env('FIREBASE_PROJECT_ID') ?>';
-        /* Point 84: deleteUser removes a login only for the account's owner
-         * (this store / provider), so the call says who is asking: the
-         * signed-in owner's Firebase ID token. Without it, it is refused. */
-        var authHeaders = {};
-        try {
-            var authUser = firebase.auth().currentUser || await new Promise(function (resolve) {
-                var stop = firebase.auth().onAuthStateChanged(function (u) { stop(); resolve(u); });
-            });
-            if (authUser) {
-                authHeaders.Authorization = 'Bearer ' + await authUser.getIdToken();
-            }
-        } catch (tokenError) {
-            console.error('The sign-in token is not available', tokenError);
-        }
-        jQuery.ajax({
-            url: 'https://us-central1-' + projectId + '.cloudfunctions.net/deleteUser',
-            headers: authHeaders,
-            method: 'POST',
-            contentType: "application/json; charset=utf-8",
-            data: JSON.stringify(dataObject),
-            success: function (data) {
-                console.log('Delete user success:', data.result);
-            },
-            error: function (xhr, status, error) {
-                var responseText = JSON.parse(xhr.responseText);
-                console.log('Delete user error:', responseText.error);
-            }
-        });
-    }
+    /* F30: the sign-in and the profile are deleted by the website (spideliDeleteAccount). */
 
 
 </script>
