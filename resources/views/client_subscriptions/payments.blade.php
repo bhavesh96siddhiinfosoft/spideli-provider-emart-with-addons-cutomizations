@@ -107,7 +107,7 @@
             earning += ' <span class="badge badge-success">' + spdEsc(@json(trans('lang.client_payment_credited'))) + '</span>';
         }
         return [
-            spdEsc(clientNames[p.customerId] || ''),
+            '<span data-spideli-account="users/' + spdEsc(p.customerId || '') + '">' + spdEsc(clientNames[p.customerId] || '') + '</span>',   // F33
             spdEsc(p.planTitle || ''),
             spdEsc(formatPrice(p.amount)),
             spdEsc(formatPrice(p.adminCommission)),

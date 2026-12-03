@@ -275,10 +275,8 @@
                         ownerphoto = user.profilePictureURL;
                         vendorOwnerPhoto = user.profilePictureURL;
                         $(".user_first_name").val(user.firstName);
-                        if (user.isDocumentVerify === true) {
-                            $(".page-titles h3.text-themecolor").find('.spideli-verified-badge').remove();
-                            $(".page-titles h3.text-themecolor").append(spideliVerifiedBadge(true));
-                        }
+                        $(".page-titles h3.text-themecolor").find('.spideli-verified-badge, .spideli-unverified-badge').remove();
+                        $(".page-titles h3.text-themecolor").append(spideliVerifiedBadge(user.isDocumentVerify === true));   // F33: grey when not
                         $(".user_last_name").val(user.lastName);
                         $(".user_email").val(user.email);
                         $(".user_phone").val(user.phoneNumber);

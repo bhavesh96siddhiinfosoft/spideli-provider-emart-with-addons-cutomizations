@@ -95,7 +95,7 @@
     // The plan name comes from the snapshot taken when the client paid.
     function buildSubscriberRow(s) {
         return [
-            spdEsc(clientNames[s.customerId] || ''),
+            '<span data-spideli-account="users/' + spdEsc(s.customerId || '') + '">' + spdEsc(clientNames[s.customerId] || '') + '</span>',   // F33
             spdEsc(s.plan && s.plan.title ? s.plan.title : ''),
             formatDate(s.startDate),
             formatDate(s.expiryDate),

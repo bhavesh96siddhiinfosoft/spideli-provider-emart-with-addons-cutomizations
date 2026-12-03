@@ -731,7 +731,7 @@
             var printRoute = '{{ route('bookings.print', ':id') }}';
             printRoute = printRoute.replace(':id', id);
             html.push('<td><a href="' + route1 + '">' + val.id + '</a></td>');
-            html.push('<td>' + val.authorName + '</td>');
+            html.push('<td><span data-spideli-account="users/' + (val.authorID || '') + '">' + val.authorName + '</span></td>');
             if (val.status == 'Order Placed') {
                 html.push('<td class="order_placed"><span>' + val.status + '</span></td>');
             } else if (val.status == 'Order Assigned') {

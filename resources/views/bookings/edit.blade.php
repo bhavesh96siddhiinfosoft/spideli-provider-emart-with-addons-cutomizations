@@ -594,6 +594,7 @@
                 append_procucts_total.innerHTML = '';
                 var billing_name = order.author.firstName + ' ' + order.author.lastName;
                 $('#billing_name').text(billing_name);
+                spideliMarkAccount('#billing_name', order.authorID);   // F33
                 var billingAddressstring = '';
                 /* 02#18: hasOwnProperty is TRUE when the field holds null, which is
                  * how "null" reached the screen. The helper drops absent parts and
@@ -698,7 +699,8 @@
                     $('#worker_name_div').show();
                     var workerDetail = await getWorkerDetail(order.workerId);
                     if (workerDetail == '' || workerDetail == undefined) {
-                        $('.worker_name').html("{{ trans('lang.unknown') }}");
+                        $('.worker_name').html("{{ trans('lang.deleted_account') }}");
+                        spideliMarkAccount('.worker_name', order.workerId, 'providers_workers', true);   // F33
                         $('.worker-img').attr('src', place_image);
                     } else {
                         var rating = 0;
