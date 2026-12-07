@@ -229,6 +229,7 @@ foreach ($countries as $keycountry => $valuecountry) {
 <script src="{{ asset('js/crypto-js.js') }}"></script>
 <script src="{{ asset('js/jquery.cookie.js') }}"></script>
 <script src="{{ asset('js/jquery.validate.js') }}"></script>
+<script src="{{ asset('js/spideli-email-verification.js') }}"></script>
 
 <script>
 
@@ -501,8 +502,11 @@ foreach ($countries as $keycountry => $valuecountry) {
                 };
 
                 firebase.auth().createUserWithEmailAndPassword(email, password)
-                    .then(function (firebaseUser) {
+                    .then(async function (firebaseUser) {
                         user_id = firebaseUser.user.uid;
+                        // F39: the admin asks for a confirmed e-mail before the account works
+                        var mustVerify = window.spideliEmailVerification ? await spideliEmailVerification.required('providers') : false;
+                        var verifyNote = '';
                         database.collection('users').doc(user_id).set({
                             'firstName': userFirstName,
                             'lastName': userLastName,
@@ -521,7 +525,12 @@ foreach ($countries as $keycountry => $valuecountry) {
                             'reviewsSum':0,
                             'section_id': '',
                             'regionId': regionId,
-                        }).then(function (result) {
+                            ...(mustVerify ? { 'emailVerificationRequired': true } : {}),   // F39
+                        }).then(async function (result) {
+                            if (mustVerify) {   // F39: Firebase sends the link; signed out until it is clicked
+                                var sent = await spideliEmailVerification.sendAndSignOut(firebaseUser.user, '{{ app()->getLocale() }}');
+                                verifyNote = (sent ? @json(trans('lang.ev_signup_sent')) : @json(trans('lang.ev_signup_not_sent'))).replace(':email', email);
+                            }
                             jQuery("#data-table_processing").hide();
                             autoApproveProvider.get().then(async function (snapshots) {
                             var providerdata = snapshots.data();
@@ -529,18 +538,20 @@ foreach ($countries as $keycountry => $valuecountry) {
                                 $(".alert-success").show();
                                 $(".alert-success").html("");
                                 $(".alert-success").append("<p>{{trans('lang.signup_waiting_approval')}}</p>");
+                                if (verifyNote) { $(".alert-success").append($('<p>').text(verifyNote)); }   // F39
                                 window.scrollTo(0, 0);
                                 setTimeout(function () {
                                     window.location.href = '{{ route("login")}}';
-                                }, 2000);
+                                }, verifyNote ? 15000 : 2000);
                             } else {
                                 $(".alert-success").show();
                                 $(".alert-success").html("");
                                 $(".alert-success").append("<p>{{trans('lang.thank_you_signup_msg')}}</p>");
+                                if (verifyNote) { $(".alert-success").append($('<p>').text(verifyNote)); }   // F39
                                 window.scrollTo(0, 0);
                                 setTimeout(function () {
                                     window.location.href = '{{ route("login")}}';
-                                }, 2000);
+                                }, verifyNote ? 15000 : 2000);
                             }
                         })
 
