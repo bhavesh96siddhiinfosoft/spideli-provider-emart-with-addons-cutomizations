@@ -975,4 +975,10 @@ return [
     'ev_resend' => 'Renvoyer l\'e-mail',
     'ev_resent' => 'Envoyé à nouveau. Vérifiez votre boîte de réception et vos spams.',
     'ev_resend_failed' => 'L\'e-mail n\'a pas pu être envoyé. Réessayez dans quelques minutes.',
+    // F51: accept the Terms and Privacy at sign-up
+    'accept_terms_html' => 'J\'accepte les :terms et la :privacy',
+    'accept_terms_required' => 'Veuillez accepter les Conditions générales et la Politique de confidentialité.',
+    'legal_terms' => 'Conditions générales',
+    'legal_privacy' => 'Politique de confidentialité',
+    'legal_close' => 'Fermer',
 ];

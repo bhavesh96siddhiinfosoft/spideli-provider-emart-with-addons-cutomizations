@@ -184,6 +184,7 @@ foreach ($countries as $keycountry => $valuecountry) {
         </div>
 
         <div class="form-group col-12 text-center">
+            @include('auth.accept_terms', ['for' => 'provider'])
             <button type="button" class="btn btn-primary  create_vendor_btn"><i class="fa fa-save"></i>
                 {{trans('lang.save')}}
             </button>
@@ -356,7 +357,8 @@ foreach ($countries as $keycountry => $valuecountry) {
         return regions;
     }
 
-   $(".create_vendor_btn").click(async function () {    
+   $(".create_vendor_btn").click(async function () {
+        if (window.spideliLegal && !spideliLegal.check()) { return false; }   // F51: the Terms and Privacy are accepted    
         $(".error_top").hide();
 
         var latitude = parseFloat(0.01);
@@ -444,7 +446,7 @@ foreach ($countries as $keycountry => $valuecountry) {
                         'location': location,
                         'active': false,
                         'isActive':false,
-                        'createdAt': createdAt,
+                        'createdAt': createdAt, 'termsAcceptedAt': createdAt,   // F51
                         'wallet_amount':0,
                         'reviewsCount':0,
                         'reviewsSum':0,
@@ -518,7 +520,7 @@ foreach ($countries as $keycountry => $valuecountry) {
                             'location': location,
                             'active': false,
                             'isActive':false,
-                            'createdAt': createdAt,
+                            'createdAt': createdAt, 'termsAcceptedAt': createdAt,   // F51
                             'userBankDetails': userBankDetails,
                             'wallet_amount':0,
                             'reviewsCount':0,

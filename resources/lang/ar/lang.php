@@ -1002,6 +1002,12 @@ return [
     'ev_resend' => 'إعادة إرسال الرسالة',
     'ev_resent' => 'تم الإرسال مرة أخرى. تحقق من صندوق الوارد ومجلد البريد العشوائي.',
     'ev_resend_failed' => 'تعذّر إرسال الرسالة الآن. حاول مرة أخرى بعد بضع دقائق.',
+    // F51: accept the Terms and Privacy at sign-up
+    'accept_terms_html' => 'أوافق على :terms و:privacy',
+    'accept_terms_required' => 'يرجى قبول الشروط والأحكام وسياسة الخصوصية.',
+    'legal_terms' => 'الشروط والأحكام',
+    'legal_privacy' => 'سياسة الخصوصية',
+    'legal_close' => 'إغلاق',
 ];
 ?>
 

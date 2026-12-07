@@ -156,7 +156,8 @@ foreach ($countries as $keycountry => $valuecountry) {
                                         class="btn btn-dark btn-lg btn-block text-uppercase waves-effect waves-light btn btn-primary">
                                     {{ trans('lang.otp_verify') }}
                                 </button>
-                                <button type="button" onclick="sendOTP()" id="send-code"
+                                @include('auth.accept_terms', ['for' => 'provider'])
+                                        <button type="button" onclick="sendOTP()" id="send-code"
                                         class="btn btn-dark btn-lg btn-block text-uppercase waves-effect waves-light btn btn-primary">
                                     {{ trans('lang.otp_send') }}
                                 </button>
@@ -300,6 +301,7 @@ foreach ($countries as $keycountry => $valuecountry) {
     }
 
     function sendOTP() {
+                if (window.spideliLegal && !spideliLegal.check()) { return false; }   // F51: the Terms and Privacy are accepted
         if (!window.recaptchaVerifier) {
             jQuery("#recaptcha-container").show();
             window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
@@ -405,7 +407,7 @@ foreach ($countries as $keycountry => $valuecountry) {
                         'active': vendor_active,
                         'isActive':vendor_active,
                         'location': location,
-                        'createdAt': createdAt,
+                        'createdAt': createdAt, 'termsAcceptedAt': createdAt,   // F51
                         'userBankDetails': userBankDetails,
                         'wallet_amount':0,
                         'section_id': '',
