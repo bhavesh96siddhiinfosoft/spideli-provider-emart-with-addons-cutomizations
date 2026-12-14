@@ -239,7 +239,7 @@
                     $('#section_id').append($("<option></option>")
                         .attr("value", data.id)
                         .attr("data-type", data.serviceTypeFlag)
-                        .text(data.name + ' (' + data.serviceType + ')'));
+                        .text((function (o) { var n = (o && o.names) || {}; return ({!! json_encode(substr(app()->getLocale(), 0, 2)) !!} === 'fr' && n.fr) ? n.fr : (n.en || o.name || ''); })(data) + ' (' + data.serviceType + ')')   /* F62: the section's name in the panel's language */);
                 });
             });
 
