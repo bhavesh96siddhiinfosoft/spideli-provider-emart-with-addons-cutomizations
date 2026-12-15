@@ -981,4 +981,13 @@ return [
     'legal_terms' => 'Conditions générales',
     'legal_privacy' => 'Politique de confidentialité',
     'legal_close' => 'Fermer',
+    // F66: tasks on the booking receipt
+    'f66_tasks' => 'Tâches',
+    'f66_task' => 'Tâche',
+    'f66_worker' => 'Intervenant',
+    'f66_payment' => 'Paiement',
+    'f66_tasks_total' => 'Total des tâches',
+    'f66_tasks_paid' => 'Tâches payées',
+    'f66_tasks_due' => 'Tâches restant à payer',
+    'f66_progress' => ':done sur :count terminées',
 ];

@@ -1010,6 +1010,15 @@ return [
     'legal_terms' => 'Terms and Conditions',
     'legal_privacy' => 'Privacy Policy',
     'legal_close' => 'Close',
+    // F66: tasks on the booking receipt
+    'f66_tasks' => 'Tasks',
+    'f66_task' => 'Task',
+    'f66_worker' => 'Worker',
+    'f66_payment' => 'Payment',
+    'f66_tasks_total' => 'Tasks total',
+    'f66_tasks_paid' => 'Tasks paid',
+    'f66_tasks_due' => 'Tasks still to pay',
+    'f66_progress' => ':done of :count done',
 ];  
 ?>
 

@@ -1008,6 +1008,15 @@ return [
     'legal_terms' => 'الشروط والأحكام',
     'legal_privacy' => 'سياسة الخصوصية',
     'legal_close' => 'إغلاق',
+    // F66: tasks on the booking receipt
+    'f66_tasks' => 'المهام',
+    'f66_task' => 'المهمة',
+    'f66_worker' => 'العامل',
+    'f66_payment' => 'الدفع',
+    'f66_tasks_total' => 'إجمالي المهام',
+    'f66_tasks_paid' => 'المهام المدفوعة',
+    'f66_tasks_due' => 'المهام المتبقية للدفع',
+    'f66_progress' => 'تم إنجاز :done من :count',
 ];
 ?>
 
