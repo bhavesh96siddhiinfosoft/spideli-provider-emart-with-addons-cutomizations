@@ -38,6 +38,13 @@
         return spdRegionInfoPromise;
     }
 
+    /* Spideli's own plans (Change Subscription) by region (user, 23 Dec), the website's rule: `regionIds` (set in the admin)
+     * empty or absent = sold everywhere; else only there. A provider without a region sees every plan. */
+    function spideliPlanSoldInRegion(plan, regionId) {
+        var ids = plan && Array.isArray(plan.regionIds) ? plan.regionIds.filter(Boolean) : [];
+        return ids.length === 0 || !regionId || ids.indexOf(regionId) !== -1;
+    }
+
     var spdReadyWaits = false;
 
     /* The page's $(document).ready() handlers added from here on wait until the currency is known (5 s at most): otherwise

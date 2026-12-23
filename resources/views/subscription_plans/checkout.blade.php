@@ -438,6 +438,10 @@
         planRef.get().then(async function(snapshot) {
             await spideliCurrencyReady();   // the amounts below need the region's currency
             planData = snapshot.docs[0].data();
+            if (!spideliPlanSoldInRegion(planData, (await spideliProviderRegionInfo()).regionId)) {
+                window.location.href = "{{ route('subscription-plan.show') }}";   // opened by its link: not sold in this region
+                return;
+            }
             if (planData.expiryDay != '-1') {
                 var currentDate = new Date();
                 currentDate.setDate(currentDate.getDate() + parseInt(planData.expiryDay));

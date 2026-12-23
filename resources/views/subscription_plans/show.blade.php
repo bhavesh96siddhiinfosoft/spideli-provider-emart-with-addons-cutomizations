@@ -211,20 +211,16 @@
             async function getSubscriptionPlan() {
                 await spideliCurrencyReady();   // the amounts below need the region's currency
                 $('#default-plan').html('');
+                var providerRegionId = (await spideliProviderRegionInfo()).regionId;
                 database.collection('subscription_plans').where('sectionId', '==', sectionId).where('isEnable', '==', true).get().then(async function(
                     snapshots) {
 
-                    if (commisionModel == false && snapshots.docs.length == 1) {
+                    // the plans sold in the provider's region, and those sold everywhere
+                    let plans = snapshots.docs.map(doc => ({...doc.data()})).filter(plan => spideliPlanSoldInRegion(plan, providerRegionId));
+
+                    if (!plans.some(plan => commisionModel || plan.isCommissionPlan != true)) {
                         $('#default-plan').html('<p class="text-danger">{{ trans('lang.no_subscription_plan_is_created_contact_to_admin') }}</p><span class="font-weight-bold">{{trans('lang.email')}} : ' + adminEmail + '<span>');
                     }
-                    let plans = [];
-                    snapshots.docs.map(doc => {
-                        let data = doc.data();
-                        plans.push({
-                            ...data
-                        }); // Include document ID if needed
-                    });
-
                     plans.sort((a, b) => b.isCommissionPlan - a.isCommissionPlan);
 
                     var html = '';
