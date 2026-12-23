@@ -1020,6 +1020,23 @@ return [
     'f66_tasks_paid' => 'Tasks paid',
     'f66_tasks_due' => 'Tasks still to pay',
     'f66_progress' => ':done of :count done',
+    'provider_documents' => 'Documents',
+    'provider_documents_help' => 'Send the photos of the documents Spideli asks for. Your profile gets the Verified badge once all of them are approved.',
+    'document_waiting_review' => 'Waiting for review',
+    'document_not_sent' => 'Not sent',
+    'document_send' => 'Send',
+    'document_send_again' => 'Send again',
+    'document_send_again_help' => 'This document was refused. Choose clearer or valid photos and send it again.',
+    'document_none_asked' => 'No document is asked for now.',
+    'document_approved_count' => ':done of :all documents approved',
+    'document_from_app' => 'Also sent from the app',
+    'document_read_failed' => 'The documents could not be loaded. Please refresh the page.',
+    'document_file_error' => 'Choose a JPG, PNG or WEBP photo of 8 MB at most.',
+    'document_photos_needed' => 'Choose every photo marked with *.',
+    'document_choose_new' => 'Choose a new photo first.',
+    'document_already_approved' => 'This document is already approved.',
+    'document_sent' => 'Document sent. Spideli will review it.',
+    'document_send_failed' => 'The document could not be sent. Please try again.',
 ];  
 ?>
 

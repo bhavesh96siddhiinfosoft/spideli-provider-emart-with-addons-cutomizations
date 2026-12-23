@@ -92,6 +92,14 @@
             </a>
         </li>
 
+        {{-- The provider's own documents, reviewed by the admin (user, 23 Dec) --}}
+        <li>
+            <a class="waves-effect waves-dark" href="{!! route('documents') !!}" aria-expanded="false">
+                <i class="mdi mdi-file-document"></i>
+                <span class="hide-menu">{{ trans('lang.provider_documents') }}</span>
+            </a>
+        </li>
+
         <li>
 
             <a class="waves-effect waves-dark" href="{!! url('wallettransaction') !!}" aria-expanded="false">

@@ -1018,6 +1018,23 @@ return [
     'f66_tasks_paid' => 'المهام المدفوعة',
     'f66_tasks_due' => 'المهام المتبقية للدفع',
     'f66_progress' => 'تم إنجاز :done من :count',
+    'provider_documents' => 'المستندات',
+    'provider_documents_help' => 'أرسل صور المستندات التي تطلبها Spideli. يحصل ملفك على شارة التوثيق بعد الموافقة عليها كلها.',
+    'document_waiting_review' => 'في انتظار المراجعة',
+    'document_not_sent' => 'لم يُرسل',
+    'document_send' => 'إرسال',
+    'document_send_again' => 'إعادة الإرسال',
+    'document_send_again_help' => 'رُفض هذا المستند. اختر صورًا أوضح أو صالحة وأعد إرساله.',
+    'document_none_asked' => 'لا يوجد مستند مطلوب حاليًا.',
+    'document_approved_count' => 'تمت الموافقة على :done من :all مستندات',
+    'document_from_app' => 'أُرسلت أيضًا من التطبيق',
+    'document_read_failed' => 'تعذر تحميل المستندات. حدّث الصفحة.',
+    'document_file_error' => 'اختر صورة JPG أو PNG أو WEBP بحجم 8 ميغابايت كحد أقصى.',
+    'document_photos_needed' => 'اختر كل الصور المميزة بعلامة *.',
+    'document_choose_new' => 'اختر صورة جديدة أولاً.',
+    'document_already_approved' => 'تمت الموافقة على هذا المستند مسبقًا.',
+    'document_sent' => 'أُرسل المستند. ستراجعه Spideli.',
+    'document_send_failed' => 'تعذر إرسال المستند. حاول مرة أخرى.',
 ];
 ?>
 
