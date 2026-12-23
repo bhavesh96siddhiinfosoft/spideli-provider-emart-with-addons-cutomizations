@@ -438,7 +438,7 @@
         var total_price = 0;
         var currentCurrency = '';
         var currencyAtRight = false;
-        var refCurrency = database.collection('currencies').where('isActive', '==', true);
+        var refCurrency = spideliRegionCurrencyRef();
         var orderPreviousStatus = '';
         var orderPaymentMethod = '';
         var orderCustomerId = '';

@@ -899,6 +899,7 @@ return [
     // provider region (before #114 step 2)
     'region' => 'Région',
     'select_region' => 'Sélectionner une région',
+    'region_header_help' => 'Votre région. Modifiez-la dans votre profil.',
     'region_help' => 'Sélectionnez la région dans laquelle vous proposez vos services.',
     'select_region_error' => 'Veuillez sélectionner une région',
     'region_profile_help' => 'Changer de région y déplace aussi vos services et vos employés.',

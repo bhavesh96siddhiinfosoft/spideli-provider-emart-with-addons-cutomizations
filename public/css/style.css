@@ -11751,6 +11751,49 @@ table.dataTable > tbody > tr.child span.dtr-title {
     background: #ff683a;
 }
 
+/* The provider's region in the header, beside the language (as in the store panel) */
+.region-list {
+    white-space: nowrap;
+}
+
+.region-list .region-select {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.region-options select {
+    background: none;
+    border: 0;
+    color: #fff !important;
+    min-width: 130px;
+}
+
+.region-options select:focus, .region-options select:hover {
+    background: none !important;
+    border: 0;
+    color: #fff !important;
+    box-shadow: none;
+    outline: none;
+}
+
+.region-options select option {
+    background: #ff683a;
+}
+
+@media (max-width: 575px) {
+    .region-options select {
+        min-width: 0;
+        max-width: 92px;
+        padding-left: 4px;
+        text-overflow: ellipsis;
+    }
+
+    .region-list + .language-list .language-options select {
+        min-width: 70px;
+        padding-left: 4px;
+    }
+}
+
 
 .form-check [type="checkbox"] {
     left: 0;

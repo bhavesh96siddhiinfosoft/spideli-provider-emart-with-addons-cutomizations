@@ -77,6 +77,19 @@ foreach ($countries as $keycountry => $valuecountry) {
                             </div>
                         </div>
 
+                        {{-- Region, as in the store panel; before the phone, whose country code it sets (user, 23 Dec) --}}
+                        <div class="form-group row width-50">
+                            <label class="col-3 control-label">{{trans('lang.region')}}<span class="required-field"></span></label>
+                            <div class="col-7 region-field">
+                                <select id="region_id" class="form-control">
+                                    <option value="">{{trans('lang.select_region')}}</option>
+                                </select>
+                                <div class="form-text text-muted">
+                                    {{ trans("lang.region_help") }}
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="form-group row width-50">
                             <label class="col-3 control-label">{{trans('lang.user_phone')}}</label>
                             <div class="col-12">
@@ -100,18 +113,6 @@ foreach ($countries as $keycountry => $valuecountry) {
 
                         </div>
 
-                        {{-- Region, as in the store panel --}}
-                        <div class="form-group row width-50">
-                            <label class="col-3 control-label">{{trans('lang.region')}}<span class="required-field"></span></label>
-                            <div class="col-7 custom-dropdown">
-                                <select id="region_id" class="form-control">
-                                    <option value="">{{trans('lang.select_region')}}</option>
-                                </select>
-                                <div class="form-text text-muted">
-                                    {{ trans("lang.region_help") }}
-                                </div>
-                            </div>
-                        </div>
 
 
                         <div class="form-group row width-100">
@@ -231,6 +232,7 @@ foreach ($countries as $keycountry => $valuecountry) {
 <script src="{{ asset('js/jquery.cookie.js') }}"></script>
 <script src="{{ asset('js/jquery.validate.js') }}"></script>
 <script src="{{ asset('js/spideli-email-verification.js') }}"></script>
+@include('auth.region_phone')
 
 <script>
 
@@ -265,7 +267,7 @@ foreach ($countries as $keycountry => $valuecountry) {
         var $state = $(
             '<span><img class="img-flag" /> <span></span></span>'
         );
-        $state.find("span").text(state.text);
+        $state.find("span").text('+' + state.id);   // the flag and the code only: the country name does not fit
         $state.find("img").attr("src", baseUrl + "/" + newcountriesjs[state.element.value].toLowerCase() + ".png");
         return $state;
     }
@@ -280,12 +282,9 @@ foreach ($countries as $keycountry => $valuecountry) {
             templateResult: formatState,
             templateSelection: formatState2,
             placeholder: "{{trans('lang.select_country')}}",
-            allowClear: true
+            allowClear: false
         });
-        await loadRegions();
-        jQuery("#region_id").select2({
-            placeholder: "{{trans('lang.select_region')}}"
-        });
+        spideliRegionField(await loadRegions());
         if (loginType) {
             $("#hidden_loginType").val(loginType);
         }
@@ -322,6 +321,9 @@ foreach ($countries as $keycountry => $valuecountry) {
                 return $(this).val() === defaultPhoneCode;
             });
 
+            if (spideliPhoneCodeFromRegion()) {
+                return;   // a region is already chosen: its country code stays
+            }
             if ($option.length > 0) {
                 $("#country_selector").val(defaultPhoneCode).trigger('change');
             } else {
@@ -658,7 +660,7 @@ foreach ($countries as $keycountry => $valuecountry) {
         var $state = $(
             '<span><img class="img-flag" /> <span></span></span>'
         );
-        $state.find("span").text(state.text);
+        $state.find("span").text('+' + state.id);   // the flag and the code only: the country name does not fit
         $state.find("img").attr("src", baseUrl + "/" + newcountriesjs[state.element.value].toLowerCase() + ".png");
         return $state;
     }

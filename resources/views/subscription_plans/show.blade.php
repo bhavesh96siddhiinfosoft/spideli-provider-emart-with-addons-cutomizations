@@ -88,6 +88,7 @@
         <script type="text/javascript" src="{{ asset('assets/plugins/slick/slick.min.js') }}"></script>
         <script type="text/javascript" src="{{ asset('assets/plugins/slick/slick-lightbox.js') }}"></script>
 
+        @include('layouts.region_currency', ['rcUid' => $userId])
         <script type="text/javascript">
             var database = firebase.firestore();
             var currentCurrency = '';
@@ -96,7 +97,7 @@
             var userId = "{{ $userId }}";
 
             var createdAt = firebase.firestore.FieldValue.serverTimestamp();
-            var refCurrency = database.collection('currencies').where('isActive', '==', true);
+            var refCurrency = spideliRegionCurrencyRef();
             refCurrency.get().then(async function(snapshots) {
                 var currencyData = snapshots.docs[0].data();
                 currentCurrency = currencyData.symbol;
@@ -173,6 +174,7 @@
 
             jQuery('#data-table_processing').show();
             database.collection('users').where('id', '==', userId).get().then(async function(snapshot) {
+                await spideliCurrencyReady();   // a fixed commission is written in the region's currency
                 var userData = snapshot.docs[0].data();
                 if (userData.hasOwnProperty('adminCommission') && userData.adminCommission != null && userData.adminCommission != '') {
                     commissionObj = userData.adminCommission;
@@ -207,6 +209,7 @@
 
             });
             async function getSubscriptionPlan() {
+                await spideliCurrencyReady();   // the amounts below need the region's currency
                 $('#default-plan').html('');
                 database.collection('subscription_plans').where('sectionId', '==', sectionId).where('isEnable', '==', true).get().then(async function(
                     snapshots) {

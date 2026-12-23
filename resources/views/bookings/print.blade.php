@@ -170,7 +170,7 @@
         var ref = database.collection('provider_orders').where("id", "==", id);
         var currentCurrency = '';
         var currencyAtRight = false;
-        var refCurrency = database.collection('currencies').where('isActive', '==', true);
+        var refCurrency = spideliRegionCurrencyRef();
         var decimal_degits = 0;
 
         refCurrency.get().then(async function(snapshots) {
@@ -185,6 +185,7 @@
 
         ref.get().then(async function(snapshots) {
 
+            await spideliCurrencyReady();   // the amounts below need the region's currency
             jQuery("#data-table_processing").show();
             var order = snapshots.docs[0].data();
             /* F66: the tasks on the receipt (after the currency, so their amounts read like the rest) */

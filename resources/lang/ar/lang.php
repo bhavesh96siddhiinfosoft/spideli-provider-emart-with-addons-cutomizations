@@ -926,6 +926,7 @@ return [
     // provider region (before #114 step 2)
     'region' => 'المنطقة',
     'select_region' => 'اختر المنطقة',
+    'region_header_help' => 'منطقتك. يمكنك تغييرها من ملفك الشخصي.',
     'region_help' => 'اختر المنطقة التي تقدم فيها خدماتك.',
     'select_region_error' => 'الرجاء اختيار منطقة',
     'region_profile_help' => 'تغيير منطقتك ينقل خدماتك وعمّالك إليها أيضاً.',

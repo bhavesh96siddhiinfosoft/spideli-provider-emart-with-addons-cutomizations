@@ -219,6 +219,7 @@
                 ?>;
             }
             .language-options select option,
+            .region-options select option,
             .pagination>li>a.page-link:hover {
                 background: <?php echo $_COOKIE['provider_panel_color'];
                 ?>;
@@ -610,8 +611,17 @@
             })({!! json_encode((string)session('mycoolpay_error')) !!});
         </script>
         @endif
+        @include('layouts.region_currency', ['rcUid' => $id])
         @yield('scripts')
         <script type="text/javascript">
+            /* The provider's region in the header, beside the language, as in the store panel. A provider has one region;
+             * it is changed on the profile (which also moves the services and workers), not here. */
+            spideliProviderRegionInfo().then(function (info) {
+                if (info.region && info.region.name) {
+                    $('#region_dropdown').empty().append($('<option></option>').attr('value', info.regionId).text(info.region.name));
+                    $('#region_dropdown_box').css('display', 'flex');
+                }
+            });
             var languages_list_main = [];
             var database = firebase.firestore();
             var geoFirestore = new GeoFirestore(database);

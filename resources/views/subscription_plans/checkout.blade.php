@@ -371,6 +371,7 @@
     <script src="{{ asset('js/jquery.cookie.js') }}"></script>
     <script src="{{ asset('js/jquery.validate.js') }}"></script>
 
+    @include('layouts.region_currency', ['rcUid' => $userId])
     <script type="text/javascript">
         jQuery('#data-table_processing').show();
 
@@ -379,7 +380,7 @@
         var currencyAtRight = false;
         var decimal_degits = 0;
         var currencyData = '';
-        var refCurrency = database.collection('currencies').where('isActive', '==', true);
+        var refCurrency = spideliRegionCurrencyRef();
         refCurrency.get().then(async function(snapshots) {
             currencyData = snapshots.docs[0].data();
             currentCurrency = currencyData.symbol;
@@ -403,6 +404,7 @@
         var AdminCommission = '';
         var commissionObj='';
         database.collection('users').where('id', '==', userId).get().then(async function(snapshot) {
+            await spideliCurrencyReady();   // a fixed commission is written in the region's currency
             var userData = snapshot.docs[0].data();
             if (userData.hasOwnProperty('adminCommission') && userData.adminCommission != null && userData.adminCommission != '') {
                 commissionObj = userData.adminCommission;
@@ -434,6 +436,7 @@
 
         var planRef = database.collection('subscription_plans').where('id', '==', planId);
         planRef.get().then(async function(snapshot) {
+            await spideliCurrencyReady();   // the amounts below need the region's currency
             planData = snapshot.docs[0].data();
             if (planData.expiryDay != '-1') {
                 var currentDate = new Date();

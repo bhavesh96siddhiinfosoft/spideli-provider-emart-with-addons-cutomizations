@@ -114,6 +114,14 @@ foreach ($countries as $keycountry => $valuecountry) {
                                 <input type="email" placeholder="Enter Email" class="form-control user_email" id="email" required>
                                 <input type="hidden" id="hidden_email"/>
                         </div>
+                        {{-- Region, as in the store panel; before the phone, whose country code it sets (user, 23 Dec) --}}
+                        <div class="form-group region-field" id="region_div">
+                            <label class="text-dark">{{ trans('lang.region') }}<span class="required-field"></span></label>
+                            <select id="region_id" class="form-control">
+                                <option value="">{{ trans('lang.select_region') }}</option>
+                            </select>
+                            <input type="hidden" id="hidden_region"/>
+                        </div>
                         <div class="form-group " id="phone-box">
                             <div class="col-xs-12">
                                 <select name="country" id="country_selector">
@@ -132,14 +140,6 @@ foreach ($countries as $keycountry => $valuecountry) {
                                             <strong>{{ $message }}</strong>
                                         </span>
                             @enderror
-                        </div>
-                        {{-- Region, as in the store panel --}}
-                        <div class="form-group" id="region_div">
-                            <label class="text-dark">{{ trans('lang.region') }}<span class="required-field"></span></label>
-                            <select id="region_id" class="form-control">
-                                <option value="">{{ trans('lang.select_region') }}</option>
-                            </select>
-                            <input type="hidden" id="hidden_region"/>
                         </div>
                         <div class="form-group " id="otp-box" style="display:none;">
                             <input class="form-control" placeholder="OTP" id="verificationcode" type="text"
@@ -182,6 +182,7 @@ foreach ($countries as $keycountry => $valuecountry) {
 <script src="{{ asset('assets/plugins/bootstrap/js/popper.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/bootstrap/js/bootstrap.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/select2/dist/js/select2.min.js') }}"></script>
+@include('auth.region_phone')
 <script src="{{ asset('js/jquery.slimscroll.js') }}"></script>
 <script src="{{ asset('js/waves.js') }}"></script>
 <script src="{{ asset('js/sidebarmenu.js') }}"></script>
@@ -234,7 +235,7 @@ foreach ($countries as $keycountry => $valuecountry) {
         var $state = $(
             '<span><img class="img-flag" /> <span></span></span>'
         );
-        $state.find("span").text(state.text);
+        $state.find("span").text('+' + state.id);   // the flag and the code only: the country name does not fit
         $state.find("img").attr("src", baseUrl + "/" + newcountriesjs[state.element.value].toLowerCase() + ".png");
         return $state;
     }
@@ -250,12 +251,9 @@ foreach ($countries as $keycountry => $valuecountry) {
             templateResult: formatState,
             templateSelection: formatState2,
             placeholder: "{{trans('lang.select_country')}}",
-            allowClear: true
+            allowClear: false
         });
-        await loadRegions();
-        jQuery("#region_id").select2({
-            placeholder: "{{ trans('lang.select_region') }}"
-        });
+        spideliRegionField(await loadRegions());
         // --- ADD THIS BLOCK TO SET DEFAULT COUNTRY CODE ---
     var globalSettingsRef = database.collection('settings').doc('globalSettings');
     globalSettingsRef.get().then(async function (snapshot) {
@@ -266,6 +264,9 @@ foreach ($countries as $keycountry => $valuecountry) {
             var $option = $("#country_selector option").filter(function() {
                 return $(this).val() === defaultPhoneCode;
             });
+            if (spideliPhoneCodeFromRegion()) {
+                return;   // a region is already chosen: its country code stays
+            }
             if ($option.length > 0) {
                 $("#country_selector").val(defaultPhoneCode).trigger('change');
             } else {

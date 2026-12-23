@@ -99,7 +99,7 @@
         var currencyAtRight = false;
         var decimal_degits = 0;
         var itemLimit = '-1';
-        var refCurrency = database.collection('currencies').where('isActive', '==', true);
+        var refCurrency = spideliRegionCurrencyRef();
         refCurrency.get().then(async function(snapshots) {
             var currencyData = snapshots.docs[0].data();
             currentCurrency = currencyData.symbol;

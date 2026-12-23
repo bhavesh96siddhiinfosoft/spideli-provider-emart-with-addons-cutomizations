@@ -32,6 +32,17 @@
     <!-- ============================================================== -->
     <!-- User profile and search -->
     <!-- ============================================================== -->
+    {{-- The provider's region, as in the store panel: hidden until layouts/app.blade.php fills it, so a provider without a
+         region gets no empty control. No "d-flex" here: its !important would show the empty box. --}}
+    <div style="display: none;" class="region-list icon align-items-center text-light ml-2" id="region_dropdown_box" title="{{ trans('lang.region_header_help') }}">
+        <div class="region-select">
+            <i class="mdi mdi-earth"></i>
+        </div>
+        <div class="region-options">
+            <select class="form-control text-dark" id="region_dropdown" aria-label="{{ trans('lang.region') }}"></select>
+        </div>
+    </div>
+
     <div style="visibility: hidden;" class="language-list icon d-flex align-items-center text-light ml-2" id="language_dropdown_box">
         <div class="language-select">
             <i class="fa fa-globe"></i>

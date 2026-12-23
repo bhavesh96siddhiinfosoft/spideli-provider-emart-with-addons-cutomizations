@@ -928,6 +928,7 @@ return [
     // provider region (before #114 step 2)
     'region' => 'Region',
     'select_region' => 'Select Region',
+    'region_header_help' => 'Your region. Change it on your profile.',
     'region_help' => 'Select the region you provide your services in.',
     'select_region_error' => 'Please select a region',
     'region_profile_help' => 'Changing your region also moves your services and workers to it.',

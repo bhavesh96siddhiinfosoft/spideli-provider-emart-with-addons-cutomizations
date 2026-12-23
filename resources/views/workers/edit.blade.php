@@ -142,7 +142,7 @@
     var storage = firebase.storage();
     var storageRef = firebase.storage().ref('images');
 
-    var refCurrency = database.collection('currencies').where('isActive', '==', true);
+    var refCurrency = spideliRegionCurrencyRef();
     var placeholderImage = '';
     var placeholder = database.collection('settings').doc('placeHolderImage');
     var allowed_file_size = '';
