@@ -375,6 +375,8 @@
         </script>
         <script src="https://www.gstatic.com/firebasejs/7.2.0/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.2.0/firebase-firestore.js"></script>
+        {{-- F96: list queries kept 30 s in memory (page change, sort, search reuse them; any save clears them) --}}
+        <script src="{{ asset('js/spideli-query-cache.js') }}?v={{ @filemtime(public_path('js/spideli-query-cache.js')) }}"></script>
         <script src="https://www.gstatic.com/firebasejs/7.2.0/firebase-storage.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.2.0/firebase-auth.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.2.0/firebase-database.js"></script>
