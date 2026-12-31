@@ -529,7 +529,7 @@
                                 } else {
                                     var commissionObj = null;
                                     await database.collection('sections').doc(section_id).get().then(async function(snapshot) {
-                                        commissionObj = snapshot.data().adminCommision;
+                                        commissionObj = spideliSectionForRegion(snapshot.data(), (await spideliProviderRegionInfo()).regionId || '').adminCommision;   // F113: the provider's region
                                         await database.collection('users').doc(UserId).update({
                                             'adminCommission': commissionObj,
                                             'section_id': section_id

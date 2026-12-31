@@ -496,7 +496,7 @@
                     sectionId);
                 await commissionBusinessModel.get().then(async function(snapshots) {
                     if (snapshots.docs.length > 0) {
-                        var data = snapshots.docs[0].data();
+                        var data = spideliSectionForRegion(snapshots.docs[0].data(), (await spideliProviderRegionInfo()).regionId || '');   // F113: the provider's region
 
                         var commissionSetting = data.adminCommision;
                         if (commissionSetting.enable == true) {
