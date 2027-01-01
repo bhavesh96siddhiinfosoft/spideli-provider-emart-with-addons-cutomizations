@@ -404,4 +404,5 @@
      })
 
 </script>
+@include('withdraw_method._f78')
 @endsection
