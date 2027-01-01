@@ -614,6 +614,9 @@
         </script>
         @endif
         @include('layouts.region_currency', ['rcUid' => $id])
+        @auth
+        @include('layouts._web_push_panel', ['spPanel' => 'provider'])   {{-- F83: browser notifications --}}
+        @endauth
         @yield('scripts')
         <script type="text/javascript">
             /* The provider's region in the header, beside the language, as in the store panel. A provider has one region;

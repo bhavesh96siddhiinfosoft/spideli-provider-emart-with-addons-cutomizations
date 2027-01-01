@@ -72,6 +72,7 @@
                     </li>
                     <li role="separator" class="divider"></li>
                     <li><a href="{{ route('user.profile') }}"><i class="ti-user"></i>  {!! trans('lang.user_profile') !!}</a></li>
+                    <li><a href="javascript:void(0)" id="spPushMenu"><i class="fa fa-bell"></i>  {{ trans('lang.wp_menu') }}</a></li>   {{-- F83 --}}
                     <li role="separator" class="divider"></li>
                     <li><a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"><i class="fa fa-power-off"></i> {{ __('Logout') }}</a></li>
                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
